@@ -18,7 +18,7 @@ Four specialist LLM agents review every GitHub pull request in parallel, with co
 
 ## Demo
 
-**Live:** <https://d1ngkk9hkqym35.cloudfront.net>. You sign in with GitHub, and the dashboard shows a repo only to users with read access to it on GitHub.
+**Live demo:** offline since Dec 2026 (AWS stack torn down to save credits). The 4-minute video below shows the full flow. When it was live, you signed in with GitHub, and the dashboard showed a repo only to users with read access to it on GitHub.
 
 [![Demo video: Autonomous Code Review Agent](https://img.youtube.com/vi/gDpw28_ASEg/hqdefault.jpg)](https://youtu.be/gDpw28_ASEg)
 
@@ -119,6 +119,7 @@ flowchart LR
 - **The first apply is phased:** `desired_count=0`, then the secret values, then `desired_count=1`, then `deploy-app` and `deploy-web`.
 - **No drift after CI deploys:** the service ignores `task_definition`, so `terraform plan` shows "No changes" after `deploy-app` registers a new revision.
 - **CI checks it:** `terraform fmt`, `validate` and a `trivy config` scan run on every PR. Runbook, outside-Terraform resources and the rebuild log: [infra/README.md](infra/README.md).
+- **Torn down:** the stack was destroyed with `terraform destroy` on 5 Dec 2026 (63 resources) to save credits; the state bucket was kept, so `terraform apply` can rebuild it in about an hour.
 
 ![terraform plan: No changes](docs/images/terraform-no-changes.png)
 
