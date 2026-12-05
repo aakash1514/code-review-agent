@@ -12,13 +12,13 @@ Four specialist LLM agents review every GitHub pull request in parallel, with co
 - **About $0.0017 per reviewed file, p50 latency 5.5 s** (p95 10.9 s) on Amazon Bedrock gpt-oss. That's 3.5x faster than the same models on Groq, with no daily token cap.
 - **Prompt-injection screen:** the Bedrock guardrail detected **5 of 8** injection cases with **0 false positives in 37** non-injection cases. Behind it, the model ignored injected text in all three cases the screen missed.
 - **An LLM eval gate in CI:** PRs that touch review logic run an 8-case smoke eval on Bedrock and must pass five thresholds before they can merge.
-- **Runs on AWS, defined in Terraform:** ECS Fargate behind CloudFront, built from [infra/](infra/) and deployed through GitHub OIDC with no long-lived AWS keys. The ECS circuit breaker rolled back a deliberately broken deploy without help.
-- **It reviews its own PRs:** `ai-code-review` is one of the 5 required checks on this repo.
+- **Ran on AWS (ECS Fargate behind CloudFront), fully defined in Terraform; torn down in Dec 2026 to save credits:** built from [infra/](infra/) and deployed through GitHub OIDC with no long-lived AWS keys. The ECS circuit breaker rolled back a deliberately broken deploy without help.
+- **While live, it reviewed its own PRs:** `ai-code-review` was one of the 5 required checks on `main`.
 - **597 unit tests**, with outbound network blocked during the run.
 
 ## Demo
 
-**Live:** <https://d1ngkk9hkqym35.cloudfront.net>. You sign in with GitHub, and the dashboard shows a repo only to users with read access to it on GitHub.
+**Live demo:** offline since Dec 2026 (AWS stack torn down to save credits). The 4-minute video below shows the full flow. When it was live, you signed in with GitHub, and the dashboard showed a repo only to users with read access to it on GitHub.
 
 [![Demo video: Autonomous Code Review Agent](https://img.youtube.com/vi/gDpw28_ASEg/hqdefault.jpg)](https://youtu.be/gDpw28_ASEg)
 
@@ -119,6 +119,7 @@ flowchart LR
 - **The first apply is phased:** `desired_count=0`, then the secret values, then `desired_count=1`, then `deploy-app` and `deploy-web`.
 - **No drift after CI deploys:** the service ignores `task_definition`, so `terraform plan` shows "No changes" after `deploy-app` registers a new revision.
 - **CI checks it:** `terraform fmt`, `validate` and a `trivy config` scan run on every PR. Runbook, outside-Terraform resources and the rebuild log: [infra/README.md](infra/README.md).
+- **Torn down:** the stack was destroyed with `terraform destroy` on 5 Dec 2026 (63 resources) to save credits; the state bucket was kept, so `terraform apply` can rebuild it in about an hour.
 
 ![terraform plan: No changes](docs/images/terraform-no-changes.png)
 
