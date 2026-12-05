@@ -12,8 +12,8 @@ Four specialist LLM agents review every GitHub pull request in parallel, with co
 - **About $0.0017 per reviewed file, p50 latency 5.5 s** (p95 10.9 s) on Amazon Bedrock gpt-oss. That's 3.5x faster than the same models on Groq, with no daily token cap.
 - **Prompt-injection screen:** the Bedrock guardrail detected **5 of 8** injection cases with **0 false positives in 37** non-injection cases. Behind it, the model ignored injected text in all three cases the screen missed.
 - **An LLM eval gate in CI:** PRs that touch review logic run an 8-case smoke eval on Bedrock and must pass five thresholds before they can merge.
-- **Runs on AWS, defined in Terraform:** ECS Fargate behind CloudFront, built from [infra/](infra/) and deployed through GitHub OIDC with no long-lived AWS keys. The ECS circuit breaker rolled back a deliberately broken deploy without help.
-- **It reviews its own PRs:** `ai-code-review` is one of the 5 required checks on this repo.
+- **Ran on AWS (ECS Fargate behind CloudFront), fully defined in Terraform; torn down in Dec 2026 to save credits:** built from [infra/](infra/) and deployed through GitHub OIDC with no long-lived AWS keys. The ECS circuit breaker rolled back a deliberately broken deploy without help.
+- **While live, it reviewed its own PRs:** `ai-code-review` was one of the 5 required checks on `main`.
 - **597 unit tests**, with outbound network blocked during the run.
 
 ## Demo
